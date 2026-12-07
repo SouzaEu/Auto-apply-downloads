@@ -75,33 +75,33 @@ test("selects each platform independently, including the published Windows beta"
   const result = await page({ platform: "Win32" }, [
     release("v2026.11.8.188", "macos"),
     release("v2026.11.11.200", "macos"),
-    release("v2026.11.23.240-windows-beta", "windows", true),
+    release("v2026.12.7.260-windows-beta", "windows", true),
     release("v2026.11.14.210", "windows"),
   ]);
-  assert.match(result.auto.href, /downloads\/windows\?tag=v2026\.11\.23\.240-windows-beta$/);
-  assert.match(result.macos.href, /downloads\/macos\?tag=v2026\.11\.22\.239$/);
+  assert.equal(result.auto.href, base + "v2026.12.7.260-windows-beta/" + assets.windows);
+  assert.equal(result.macos.href, base + "v2026.12.6.259/" + assets.macos);
   assert.equal(result.status.hidden, false);
-  assert.equal(result.versions.windows[0].textContent, "Build 240");
-  assert.equal(result.versions.macos[0].textContent, "Build 239");
+  assert.equal(result.versions.windows[0].textContent, "Build 260");
+  assert.equal(result.versions.macos[0].textContent, "Build 259");
 });
 
 test("ignores drafts, incomplete releases, foreign URLs and older versions", async () => {
-  const draft = { ...release("v2026.11.23.240", "windows"), draft: true };
-  const incomplete = release("v2026.11.24.241", "windows");
+  const draft = { ...release("v2026.12.7.260", "windows"), draft: true };
+  const incomplete = release("v2026.12.8.261", "windows");
   incomplete.assets.pop();
-  const foreign = release("v2026.11.25.242", "windows");
+  const foreign = release("v2026.12.9.262", "windows");
   foreign.assets[0].browser_download_url = "https://example.invalid/app.exe";
   const result = await page({ platform: "Win32" }, [
     draft, incomplete, foreign, release("v2026.11.8.180", "windows"),
   ]);
-  assert.match(result.auto.href, /239-windows-beta/);
+  assert.match(result.auto.href, /259-windows-beta/);
 });
 
 test("stable publication replaces the beta and failed lookups preserve usable links", async () => {
-  const stable = await page({ platform: "Win32" }, [release("v2026.11.23.240", "windows")]);
+  const stable = await page({ platform: "Win32" }, [release("v2026.12.7.260", "windows")]);
   assert.equal(stable.status.hidden, true);
-  assert.match(stable.auto.href, /tag=v2026.11.23.240$/);
+  assert.equal(stable.auto.href, base + "v2026.12.7.260/" + assets.windows);
   const offline = await page({ platform: "MacIntel" }, [], true);
-  assert.match(offline.auto.href, /downloads\/macos\?tag=v2026\.11\.22\.239$/);
-  assert.equal(offline.versions.macos[0].textContent, "Build 239");
+  assert.equal(offline.auto.href, base + "v2026.12.6.259/" + assets.macos);
+  assert.equal(offline.versions.macos[0].textContent, "Build 259");
 });

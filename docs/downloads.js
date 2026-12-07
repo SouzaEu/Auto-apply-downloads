@@ -16,14 +16,12 @@
   };
 
   const releaseBase = `https://github.com/${repository}/releases/download/`;
-  const gateway = 'https://auto-apply-billing.vsouzaeu.workers.dev/downloads/';
-  const brandedURL = (platform, tag) => `${gateway}${platform}?tag=${encodeURIComponent(tag)}`;
-  // Read the same known installers that work with JavaScript disabled.
+  // Reuse the exact public installer URLs that work without JavaScript.
   for (const [name, download] of Object.entries(downloads)) {
     const [fallback] = document.querySelectorAll(`[data-download-platform="${name}"]`);
     const url = fallback?.href || "";
-    const prefix = `${gateway}${name}?tag=`;
-    const tag = url.startsWith(prefix) ? decodeURIComponent(url.slice(prefix.length)) : '';
+    const [tag, asset, extra] = url.startsWith(releaseBase) ? url.slice(releaseBase.length).split("/") : [];
+    if (extra !== undefined || ![download.asset, download.legacyAsset].includes(asset)) continue;
     const pinned = version(tag);
     if (pinned) Object.assign(download, { url, version: pinned, prerelease: tag.endsWith("-windows-beta") });
   }
@@ -105,15 +103,15 @@
       for (const release of releases) {
         const candidate = version(release.tag_name);
         if (release.draft || !candidate || !Array.isArray(release.assets)) continue;
-        const complete = [download.asset, download.legacyAsset].some(name => {
+        const asset = [download.asset, download.legacyAsset].find(name => {
           const expected = `${releaseBase}${release.tag_name}/${name}`;
           return release.assets.some(item => item.name === name && item.state === 'uploaded' && item.browser_download_url === expected)
             && release.assets.some(item => item.name === name + '.sha256' && item.state === 'uploaded' && item.browser_download_url === expected + '.sha256');
         });
-        if (!complete) continue;
+        if (!asset) continue;
         if (compare(candidate, selected.version) > 0
             || (compare(candidate, selected.version) === 0 && selected.prerelease && !release.prerelease)) {
-          selected = { version: candidate, url: brandedURL(platformName,release.tag_name), prerelease: Boolean(release.prerelease) };
+          selected = { version: candidate, url: `${releaseBase}${release.tag_name}/${asset}`, prerelease: Boolean(release.prerelease) };
         }
       }
       Object.assign(download, selected);
