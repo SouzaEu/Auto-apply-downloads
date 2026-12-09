@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { readFileSync } from 'node:fs';
+import { planCopy } from '../docs/plan-copy.js';
 import { commercialConfig } from '../docs/assets/commercial-config.js';
 import { offers, selectPlan, safeAccountUrl, accountOffer } from '../docs/assets/commercial-core.js';
 
@@ -36,7 +37,7 @@ test('the plans page advertises both account subscriptions without legacy checko
   assert.match(plans, /R\$ 19,90/);
   assert.match(plans, /auto-apply-billing\.vsouzaeu\.workers\.dev\/conta/);
   assert.match(plans, /R\$ 34,90/);
-  assert.match(plans, /90 DIAS/);
+  assert.match(plans, /id="plan-quarterly"[^>]*>Plano de 90 dias\./);
   assert.match(plans, /name="description" content="[^"]*R\$ 19,90[^"]*R\$ 34,90/);
   assert.match(plans, /property="og:description" content="[^"]*R\$ 19,90[^"]*R\$ 34,90/);
   assert.doesNotMatch(plans, /R\$ 14,90|plano=30|plano=90|data-i18n="plan\.choose(?:30|90)"/);
@@ -50,5 +51,19 @@ test('legacy purchase URLs safely transition to the account portal', () => {
     assert.match(page, /http-equiv="refresh"/);
     assert.match(page, /auto-apply-billing\.vsouzaeu\.workers\.dev\/conta/);
     assert.doesNotMatch(page, /DEMO-|CV-[A-F0-9]|plano=30|plano=90/);
+  }
+});
+
+test('Pulso Beta is not advertised in the monthly plan or as a public download', () => {
+  const plans = readFileSync(new URL('../docs/planos.html', import.meta.url), 'utf8');
+  const [monthly, quarterly] = [...plans.matchAll(/<article class="offer-card[^"]*"[^>]*>[\s\S]*?<\/article>/g)].map(x => x[0]);
+  assert.doesNotMatch(monthly, /Pulso|plan\.pulso/);
+  assert.match(quarterly, /Pulso <span>Beta<\/span>/);
+  assert.match(quarterly, /Exclusivo do plano de 90 dias/);
+  assert.doesNotMatch(quarterly, /href=|em breve/i);
+  for (const [lang, copy] of Object.entries(planCopy)) {
+    assert.match(copy['plan.pulso.access'], /90/);
+    assert.match(copy['plan.pulso.access'], /macOS.*Windows/);
+    assert.ok(copy['plan.pulso.body'], lang);
   }
 });

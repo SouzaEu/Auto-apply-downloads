@@ -560,3 +560,28 @@ Object.assign(planCopy.es, {
   'plan.faq3.a': 'El área de cuenta ya está disponible, pero los cobros reales siguen bloqueados hasta terminar las pruebas.', 'plan.faq5.q': '¿Cómo cancelo?', 'plan.faq5.a': 'Desde tu cuenta. La cancelación detiene cargos futuros y conserva el acceso pagado hasta su vencimiento.',
   'plan.activation.q': '¿Cuántos equipos puedo usar?', 'plan.activation.a': 'Un equipo activo a la vez. Aprobar uno nuevo desconecta el anterior.', 'plan.meta.description': 'Auto Apply mensual por R$ 19,90 o 90 días por R$ 34,90, con un dispositivo activo.'
 });
+
+Object.assign(planCopy['pt-BR'], {
+  'plan.benefit.shared': 'Nos dois planos',
+  'plan.benefit.core': 'Busca e automação de candidaturas',
+  'plan.benefit.updates': 'Atualizações incluídas',
+  'plan.benefit.device': 'Um dispositivo ativo',
+  'plan.pulso.body': 'Assistente de entrevistas com teleprompter que acompanha sua voz.',
+  'plan.pulso.access': 'Exclusivo do plano de 90 dias. Sem instalador público para macOS ou Windows.'
+});
+Object.assign(planCopy.en, {
+  'plan.benefit.shared': 'In both plans',
+  'plan.benefit.core': 'Job search and application automation',
+  'plan.benefit.updates': 'Updates included',
+  'plan.benefit.device': 'One active device',
+  'plan.pulso.body': 'Interview assistant with a teleprompter that follows your voice.',
+  'plan.pulso.access': 'Exclusive to the 90-day plan. No public installer for macOS or Windows.'
+});
+Object.assign(planCopy.es, {
+  'plan.benefit.shared': 'En ambos planes',
+  'plan.benefit.core': 'Búsqueda y automatización de postulaciones',
+  'plan.benefit.updates': 'Actualizaciones incluidas',
+  'plan.benefit.device': 'Un dispositivo activo',
+  'plan.pulso.body': 'Asistente de entrevistas con un teleprónter que sigue tu voz.',
+  'plan.pulso.access': 'Exclusivo del plan de 90 días. Sin instalador público para macOS ni Windows.'
+});
