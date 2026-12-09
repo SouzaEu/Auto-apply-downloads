@@ -175,3 +175,54 @@ body[data-page=plan] .commercial-offers { padding-top: 2px; }
   .plan-faq details::details-content { transition: none; }
   .plan-faq details[open] .faq-answer { animation: none; }
 }
+
+/* Keep each subscription action at the end of its benefits. */
+.commercial-offers .offer-heading { display: flex; align-items: baseline; gap: 5px 12px; flex-wrap: wrap; margin-bottom: 11px; }
+.commercial-offers .offer-heading h2 { margin: 0; }
+.offer-recommended {
+  color: var(--accent-text); background: color-mix(in srgb, var(--accent-text) 9%, transparent);
+  font: 650 11px/1.5 system-ui, sans-serif; letter-spacing: .01em; border-radius: 5px; padding: 3px 7px;
+}
+.offer-cta { margin-top: auto; padding-top: 23px; }
+
+/* Align the wordmark as a unit, with copyright underneath and nav in its own row on mobile. */
+.home-footer { display: grid; grid-template-columns: max-content minmax(0, 1fr); align-items: center; column-gap: clamp(25px, 6vw, 90px); row-gap: 16px; }
+.home-footer .footer-identity { display: grid; justify-items: start; gap: 5px; width: auto; }
+.home-footer .footer-identity .logo { gap: 8px; }
+.home-footer .footer-identity .logo img { display: block; width: 27px; height: 27px; padding: 0; object-fit: contain; }
+.home-footer .footer-wordmark { line-height: 1; }
+.home-footer .footer-wordmark sup { font-size: 9px; line-height: 0; }
+.home-footer .footer-identity small { margin-inline-start: 35px; font-size: 11px; line-height: 1.4; }
+.home-footer .footer-links { flex-wrap: wrap; justify-content: end; align-items: center; gap: 0 20px; width: auto; font-size: 11px; }
+@media (max-width: 800px) {
+  .home-footer { grid-template-columns: minmax(0, 1fr); }
+  .home-footer .footer-links { justify-content: start; }
+}
+
+/* Native modal: dialog semantics, escape, focus and inert background. */
+.installer-dialog {
+  width: min(480px, calc(100% - 32px)); max-height: calc(100dvh - 32px); padding: 0;
+  background: var(--paper); color: var(--ink); border: 1px solid var(--line); border-radius: 14px;
+  box-shadow: 0 24px 64px #0004;
+}
+.installer-dialog::backdrop { background: #10121080; }
+.installer-dialog [hidden] { display: none !important; }
+.installer-pane { padding: clamp(18px, 5vw, 30px); }
+.installer-heading { display: flex; justify-content: space-between; align-items: start; gap: 12px; }
+.installer-label { color: var(--accent-text); font: 650 10px/1.4 system-ui, sans-serif; letter-spacing: .12em; }
+.installer-heading h2 { font-size: clamp(24px, 6vw, 36px); font-weight: 560; line-height: 1.13; letter-spacing: -.04em; margin: 7px 0 0; }
+.installer-dialog p { color: var(--muted); font-size: 14px; line-height: 1.55; margin: 13px 0; }
+.installer-note { border-block: 1px solid var(--line); padding: 0 0 10px; margin-top: 16px; }
+.installer-note p { margin: 9px 0; }
+#installer-safety { color: var(--ink); }
+#installer-release { font-size: 13px; text-decoration: underline; text-underline-offset: 3px; display: inline-flex; align-items: center; min-height: 32px; }
+.installer-actions { display: flex; flex-wrap: wrap; justify-content: end; gap: 8px; margin-top: 18px; }
+.installer-actions button, .installer-actions a, .installer-close {
+  display: inline-flex; justify-content: center; align-items: center; min-height: 44px;
+  border: 1px solid var(--line); background: transparent; color: var(--ink); border-radius: 8px;
+  padding: 8px 12px; font: 550 13px/1.4 system-ui, sans-serif; cursor: pointer;
+}
+.installer-close { min-width: 44px; font-size: 23px; line-height: 1; }
+.installer-actions a { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.installer-actions :is(button,a):hover, .installer-close:hover { opacity: .78; }
+.installer-dialog :is(button,a):focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; }

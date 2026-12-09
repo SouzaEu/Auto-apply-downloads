@@ -86,7 +86,38 @@
     return 0;
   }
 
+  function wireInstallerDialog() {
+    const dialog = document.querySelector?.("#installer-dialog");
+    if (typeof dialog?.showModal !== "function") return;
+    const continueLink = dialog.querySelector("#installer-continue");
+    const releaseLink = dialog.querySelector("#installer-release");
+    const guide = dialog.querySelectorAll("[data-install-guide]");
+    let trigger = null;
+    document.querySelectorAll('[data-download-platform="windows"],[data-download-platform="macos"],[data-download-auto]').forEach(link => {
+      link.addEventListener("click", event => {
+        if (event.defaultPrevented || event.button > 0) return;
+        const name = link.dataset.downloadPlatform || platform;
+        const download = downloads[name];
+        // Do not change the normal fallback when no matching validated asset exists.
+        if (!download?.url || link.href !== download.url) return;
+        const [tag] = download.url.slice(releaseBase.length).split("/");
+        for (const row of guide) row.hidden = row.dataset.installGuide !== name;
+        continueLink.href = download.url;
+        releaseLink.href = `https://github.com/${repository}/releases/tag/${tag}`;
+        if (!dialog.open) dialog.showModal();
+        event.preventDefault();
+        trigger = link;
+      });
+    });
+    dialog.addEventListener("close", () => {
+      trigger?.focus({ preventScroll: true });
+      trigger = null;
+    });
+    continueLink.addEventListener("click", () => dialog.close());
+  }
+
   renderDownloads();
+  wireInstallerDialog();
   globalThis.addEventListener?.("forma-language", renderDownloads);
   fetch(`https://api.github.com/repos/${repository}/releases?per_page=100`, {
     credentials: "omit",

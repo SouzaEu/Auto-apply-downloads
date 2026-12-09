@@ -567,7 +567,7 @@ Object.assign(planCopy['pt-BR'], {
   'plan.benefit.updates': 'Atualizações incluídas',
   'plan.benefit.device': 'Um dispositivo ativo',
   'plan.pulso.body': 'Assistente de entrevistas com teleprompter que acompanha sua voz.',
-  'plan.pulso.access': 'Exclusivo do plano de 90 dias. Sem instalador público para macOS ou Windows.'
+  'plan.pulso.access': 'Exclusivo do plano de 90 dias.'
 });
 Object.assign(planCopy.en, {
   'plan.benefit.shared': 'In both plans',
@@ -575,7 +575,7 @@ Object.assign(planCopy.en, {
   'plan.benefit.updates': 'Updates included',
   'plan.benefit.device': 'One active device',
   'plan.pulso.body': 'Interview assistant with a teleprompter that follows your voice.',
-  'plan.pulso.access': 'Exclusive to the 90-day plan. No public installer for macOS or Windows.'
+  'plan.pulso.access': 'Exclusive to the 90-day plan.'
 });
 Object.assign(planCopy.es, {
   'plan.benefit.shared': 'En ambos planes',
@@ -583,5 +583,5 @@ Object.assign(planCopy.es, {
   'plan.benefit.updates': 'Actualizaciones incluidas',
   'plan.benefit.device': 'Un dispositivo activo',
   'plan.pulso.body': 'Asistente de entrevistas con un teleprónter que sigue tu voz.',
-  'plan.pulso.access': 'Exclusivo del plan de 90 días. Sin instalador público para macOS ni Windows.'
+  'plan.pulso.access': 'Exclusivo del plan de 90 días.'
 });

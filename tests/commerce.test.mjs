@@ -71,13 +71,16 @@ test('each plan lists its included features and only 90 days has Pulso Beta', ()
       assert.ok(plan.includes(`data-i18n="plan.benefit.${feature}"`));
     }
   }
+  assert.doesNotMatch(monthly, /plan\.recommended/);
+  assert.match(quarterly, /data-i18n="plan.recommended">Recomendado/);
+  for (const plan of [monthly, quarterly]) assert.ok(plan.indexOf('</ul>') < plan.indexOf('class="subscribe-link"'));
   assert.match(quarterly, /Pulso <span>Beta<\/span>/);
   assert.match(quarterly, /Exclusivo do plano de 90 dias/);
   assert.doesNotMatch(quarterly, /em breve/i);
   assert.doesNotMatch(quarterly.match(/<li class="pulso-benefit">[\s\S]*?<\/li>/)[0], /href=/);
   for (const [lang, copy] of Object.entries(planCopy)) {
     assert.match(copy['plan.pulso.access'], /90/);
-    assert.match(copy['plan.pulso.access'], /macOS.*Windows/);
+    assert.doesNotMatch(copy['plan.pulso.access'], /macOS|Windows/);
     assert.ok(copy['plan.pulso.body'], lang);
   }
 });

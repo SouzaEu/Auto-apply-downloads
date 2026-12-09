@@ -105,3 +105,15 @@ test("stable publication replaces the beta and failed lookups preserve usable li
   assert.equal(offline.auto.href, base + "v2026.12.6.259/" + assets.macos);
   assert.equal(offline.versions.macos[0].textContent, "Build 259");
 });
+
+test("installer dialog keeps both direct fallbacks and avoids opening links without an explicit action", () => {
+  assert.match(html, /<dialog id="installer-dialog"/);
+  for (const platform of Object.keys(assets)) {
+    assert.match(html, new RegExp('data-install-guide="' + platform + '" hidden'));
+    const href = new RegExp(`data-download-platform="${platform}"[^>]*href="([^"]+)"`).exec(html)?.[1];
+    assert.ok(href?.startsWith(base));
+    assert.ok(href?.endsWith(assets[platform]));
+  }
+  assert.match(html, /<a id="installer-continue" data-i18n=/);
+  assert.match(html, /Se o antivírus detectar uma ameaça ou o checksum não bater, não abra o arquivo\./);
+});

@@ -1,5 +1,5 @@
 // Editorial copy is trusted HTML. Never interpolate visitor input into it.
-import { planCopy } from './plan-copy.js?v=223';
+import { planCopy } from './plan-copy.js?v=225';
 export const translations = {
   'pt-BR': {
     language: 'Idioma',
@@ -841,4 +841,44 @@ Object.assign(translations.es, {
   'plan.how.two': 'Cuando los cobros estén disponibles, revisa el total y paga en Mercado Pago. La confirmación activa el acceso en tu cuenta.',
   'plan.faq3.q': '¿Cómo me suscribo?',
   'plan.faq3.a': 'Elige tu plan e inicia sesión. Verás el precio y la disponibilidad del pago antes de confirmar en Mercado Pago.',
+});
+
+Object.assign(translations['pt-BR'], {
+  "plan.recommended": "Recomendado",
+  "installer.label": "INSTALADOR OFICIAL",
+  "installer.windows.title": "Antes de baixar para Windows",
+  "installer.macos.title": "Antes de baixar para Mac",
+  "installer.windows.body": "O instalador .exe é para Windows 10 ou 11 (x64). O Microsoft Defender SmartScreen pode exibir um aviso de reputação para versões novas.",
+  "installer.macos.body": "O instalador .dmg é para Macs com Apple Silicon e macOS 13 ou posterior. O macOS pode exibir um aviso de verificação para esta versão.",
+  "installer.source": "Confirme a origem oficial no GitHub e confira o SHA-256 nas notas desta versão.",
+  "installer.safety": "Se o antivírus detectar uma ameaça ou o checksum não bater, não abra o arquivo.",
+  "installer.release": "Notas e SHA-256 no GitHub ↗",
+  "installer.cancel": "Cancelar",
+  "installer.continue": "Baixar do GitHub ↗"
+});
+Object.assign(translations['en'], {
+  "plan.recommended": "Recommended",
+  "installer.label": "OFFICIAL INSTALLER",
+  "installer.windows.title": "Before downloading for Windows",
+  "installer.macos.title": "Before downloading for Mac",
+  "installer.windows.body": "The .exe installer is for Windows 10 or 11 (x64). Microsoft Defender SmartScreen may show a reputation warning for new versions.",
+  "installer.macos.body": "The .dmg installer is for Apple Silicon Macs running macOS 13 or later. macOS may show a verification alert for this release.",
+  "installer.source": "Confirm the official GitHub source and check the SHA-256 in this release’s notes.",
+  "installer.safety": "If antivirus software detects a threat or the checksum doesn’t match, do not open the file.",
+  "installer.release": "GitHub release notes and SHA-256 ↗",
+  "installer.cancel": "Cancel",
+  "installer.continue": "Download from GitHub ↗"
+});
+Object.assign(translations['es'], {
+  "plan.recommended": "Recomendado",
+  "installer.label": "INSTALADOR OFICIAL",
+  "installer.windows.title": "Antes de descargar para Windows",
+  "installer.macos.title": "Antes de descargar para Mac",
+  "installer.windows.body": "El instalador .exe es para Windows 10 u 11 (x64). Microsoft Defender SmartScreen puede mostrar un aviso de reputación para versiones nuevas.",
+  "installer.macos.body": "El instalador .dmg es para Mac con Apple Silicon y macOS 13 o posterior. macOS puede mostrar un aviso de verificación para esta versión.",
+  "installer.source": "Confirma el origen oficial en GitHub y comprueba el SHA-256 en las notas de esta versión.",
+  "installer.safety": "Si el antivirus detecta una amenaza o la suma de verificación no coincide, no abras el archivo.",
+  "installer.release": "Notas y SHA-256 en GitHub ↗",
+  "installer.cancel": "Cancelar",
+  "installer.continue": "Descargar desde GitHub ↗"
 });

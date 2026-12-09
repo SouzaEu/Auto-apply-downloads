@@ -1,4 +1,4 @@
-import { getLanguage, setLanguage, t } from './i18n.js?v=224';
+import { getLanguage, setLanguage, t } from './i18n.js?v=225';
 import { initMotion } from './motion.js';
 
 const $ = (selector) => document.querySelector(selector);
