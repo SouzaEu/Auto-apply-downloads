@@ -212,8 +212,8 @@ body[data-page=plan] .commercial-offers { padding-top: 2px; }
 .installer-label { color: var(--accent-text); font: 650 10px/1.4 system-ui, sans-serif; letter-spacing: .12em; }
 .installer-heading h2 { font-size: clamp(24px, 6vw, 36px); font-weight: 560; line-height: 1.13; letter-spacing: -.04em; margin: 7px 0 0; }
 .installer-dialog p { color: var(--muted); font-size: 14px; line-height: 1.55; margin: 13px 0; }
-.installer-note { border-block: 1px solid var(--line); padding: 0 0 10px; margin-top: 16px; }
-.installer-note p { margin: 9px 0; }
+.installer-note { border-block: 1px solid var(--line); padding: 10px 0; margin-top: 16px; }
+.installer-note p { margin: 0; }
 #installer-safety { color: var(--ink); }
 #installer-release { font-size: 13px; text-decoration: underline; text-underline-offset: 3px; display: inline-flex; align-items: center; min-height: 32px; }
 .installer-actions { display: flex; flex-wrap: wrap; justify-content: end; gap: 8px; margin-top: 18px; }

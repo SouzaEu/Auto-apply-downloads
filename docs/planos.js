@@ -1,4 +1,4 @@
-import { getLanguage, setLanguage, t } from './i18n.js?v=225';
+import { getLanguage, setLanguage, t } from './i18n.js?v=226';
 setLanguage(getLanguage());
 const theme = document.querySelector('.theme-toggle');
 function syncTheme() {

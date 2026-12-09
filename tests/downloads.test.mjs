@@ -115,5 +115,8 @@ test("installer dialog keeps both direct fallbacks and avoids opening links with
     assert.ok(href?.endsWith(assets[platform]));
   }
   assert.match(html, /<a id="installer-continue" data-i18n=/);
-  assert.match(html, /Se o antivírus detectar uma ameaça ou o checksum não bater, não abra o arquivo\./);
+  assert.match(html, /Se o antivírus disser que o arquivo é perigoso, não abra\./);
+  const modal = html.match(/<dialog id="installer-dialog"[\s\S]*?<\/dialog>/)[0];
+  assert.match(modal, /data-i18n="installer.continue">Baixar</);
+  assert.doesNotMatch(modal, /GitHub|SmartScreen|SHA-256|checksum/i);
 });

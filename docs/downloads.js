@@ -90,7 +90,6 @@
     const dialog = document.querySelector?.("#installer-dialog");
     if (typeof dialog?.showModal !== "function") return;
     const continueLink = dialog.querySelector("#installer-continue");
-    const releaseLink = dialog.querySelector("#installer-release");
     const guide = dialog.querySelectorAll("[data-install-guide]");
     let trigger = null;
     document.querySelectorAll('[data-download-platform="windows"],[data-download-platform="macos"],[data-download-auto]').forEach(link => {
@@ -100,10 +99,8 @@
         const download = downloads[name];
         // Do not change the normal fallback when no matching validated asset exists.
         if (!download?.url || link.href !== download.url) return;
-        const [tag] = download.url.slice(releaseBase.length).split("/");
         for (const row of guide) row.hidden = row.dataset.installGuide !== name;
         continueLink.href = download.url;
-        releaseLink.href = `https://github.com/${repository}/releases/tag/${tag}`;
         if (!dialog.open) dialog.showModal();
         event.preventDefault();
         trigger = link;

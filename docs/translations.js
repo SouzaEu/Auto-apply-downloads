@@ -480,7 +480,7 @@ Object.assign(translations["pt-BR"], {
   "download.windows.title": "Para o seu PC.",
   "download.windows.note": "Windows 10 ou 11 · x64 (Intel ou AMD)",
   "download.windows.button": "Baixar para Windows ↗",
-  "download.windows.warning": "O instalador beta pode exibir um aviso do SmartScreen.",
+  "download.windows.warning": "O Windows pode mostrar um aviso ao abrir o instalador.",
   "download.macos.warning": "O instalador está sem notarização da Apple.",
   "download.macos.title": "Para o seu Mac.",
   "download.macos.note": "Apple Silicon · macOS 13 ou posterior",
@@ -579,7 +579,7 @@ Object.assign(translations["en"], {
   "download.windows.title": "For your PC.",
   "download.windows.note": "Windows 10 or 11 · x64 (Intel or AMD)",
   "download.windows.button": "Download for Windows ↗",
-  "download.windows.warning": "The beta installer may show a SmartScreen warning.",
+  "download.windows.warning": "Windows may show a warning when you open the installer.",
   "download.macos.warning": "The installer has no Apple notarization.",
   "download.macos.title": "For your Mac.",
   "download.macos.note": "Apple Silicon · macOS 13 or later",
@@ -678,7 +678,7 @@ Object.assign(translations["es"], {
   "download.windows.title": "Para tu PC.",
   "download.windows.note": "Windows 10 u 11 · x64 (Intel o AMD)",
   "download.windows.button": "Descargar para Windows ↗",
-  "download.windows.warning": "El instalador beta puede mostrar una advertencia de SmartScreen.",
+  "download.windows.warning": "Windows puede mostrar un aviso al abrir el instalador.",
   "download.macos.warning": "El instalador no tiene notarización de Apple.",
   "download.macos.title": "Para tu Mac.",
   "download.macos.note": "Apple Silicon · macOS 13 o posterior",
@@ -848,37 +848,61 @@ Object.assign(translations['pt-BR'], {
   "installer.label": "INSTALADOR OFICIAL",
   "installer.windows.title": "Antes de baixar para Windows",
   "installer.macos.title": "Antes de baixar para Mac",
-  "installer.windows.body": "O instalador .exe é para Windows 10 ou 11 (x64). O Microsoft Defender SmartScreen pode exibir um aviso de reputação para versões novas.",
-  "installer.macos.body": "O instalador .dmg é para Macs com Apple Silicon e macOS 13 ou posterior. O macOS pode exibir um aviso de verificação para esta versão.",
-  "installer.source": "Confirme a origem oficial no GitHub e confira o SHA-256 nas notas desta versão.",
-  "installer.safety": "Se o antivírus detectar uma ameaça ou o checksum não bater, não abra o arquivo.",
-  "installer.release": "Notas e SHA-256 no GitHub ↗",
+  "installer.windows.body": "O Windows pode mostrar um aviso ao abrir o instalador.",
+  "installer.macos.body": "O Mac pode mostrar um aviso ao abrir o instalador.",
+  "installer.safety": "Se o antivírus disser que o arquivo é perigoso, não abra. Fale com o suporte.",
   "installer.cancel": "Cancelar",
-  "installer.continue": "Baixar do GitHub ↗"
+  "installer.continue": "Baixar"
 });
 Object.assign(translations['en'], {
   "plan.recommended": "Recommended",
   "installer.label": "OFFICIAL INSTALLER",
   "installer.windows.title": "Before downloading for Windows",
   "installer.macos.title": "Before downloading for Mac",
-  "installer.windows.body": "The .exe installer is for Windows 10 or 11 (x64). Microsoft Defender SmartScreen may show a reputation warning for new versions.",
-  "installer.macos.body": "The .dmg installer is for Apple Silicon Macs running macOS 13 or later. macOS may show a verification alert for this release.",
-  "installer.source": "Confirm the official GitHub source and check the SHA-256 in this release’s notes.",
-  "installer.safety": "If antivirus software detects a threat or the checksum doesn’t match, do not open the file.",
-  "installer.release": "GitHub release notes and SHA-256 ↗",
+  "installer.windows.body": "Windows may show a warning when you open the installer.",
+  "installer.macos.body": "Your Mac may show a warning when you open the installer.",
+  "installer.safety": "If your antivirus says the file is dangerous, do not open it. Contact support.",
   "installer.cancel": "Cancel",
-  "installer.continue": "Download from GitHub ↗"
+  "installer.continue": "Download"
 });
 Object.assign(translations['es'], {
   "plan.recommended": "Recomendado",
   "installer.label": "INSTALADOR OFICIAL",
   "installer.windows.title": "Antes de descargar para Windows",
   "installer.macos.title": "Antes de descargar para Mac",
-  "installer.windows.body": "El instalador .exe es para Windows 10 u 11 (x64). Microsoft Defender SmartScreen puede mostrar un aviso de reputación para versiones nuevas.",
-  "installer.macos.body": "El instalador .dmg es para Mac con Apple Silicon y macOS 13 o posterior. macOS puede mostrar un aviso de verificación para esta versión.",
-  "installer.source": "Confirma el origen oficial en GitHub y comprueba el SHA-256 en las notas de esta versión.",
-  "installer.safety": "Si el antivirus detecta una amenaza o la suma de verificación no coincide, no abras el archivo.",
-  "installer.release": "Notas y SHA-256 en GitHub ↗",
+  "installer.windows.body": "Windows puede mostrar un aviso al abrir el instalador.",
+  "installer.macos.body": "Tu Mac puede mostrar un aviso al abrir el instalador.",
+  "installer.safety": "Si el antivirus dice que el archivo es peligroso, no lo abras. Contacta con soporte.",
   "installer.cancel": "Cancelar",
-  "installer.continue": "Descargar desde GitHub ↗"
+  "installer.continue": "Descargar"
+});
+
+Object.assign(translations["pt-BR"], {
+  "download.windows.warning": "O Windows pode mostrar um aviso ao abrir o instalador.",
+  "download.macos.warning": "O Mac pode mostrar um aviso ao abrir o instalador.",
+  "download.instructions": "Baixe o instalador do seu sistema, abra o aplicativo e ative o teste na primeira execução.",
+  "compat.mac.body": "Disponível para Mac com macOS 13 ou posterior. O Mac pode mostrar um aviso ao abrir o instalador.",
+  "compat.mac.install": "Abra o instalador e arraste o Auto Apply para Aplicativos.",
+  "compat.win.body": "O instalador beta foi testado no Windows. O Windows pode mostrar um aviso ao abrir o instalador.",
+  "compat.evolution.body": "Veja as novidades da versão mais recente antes de instalar ou atualizar."
+});
+
+Object.assign(translations["en"], {
+  "download.windows.warning": "Windows may show a warning when you open the installer.",
+  "download.macos.warning": "Your Mac may show a warning when you open the installer.",
+  "download.instructions": "Download the installer for your system, open the app and activate the trial on first launch.",
+  "compat.mac.body": "Available for Mac with macOS 13 or later. Your Mac may show a warning when you open the installer.",
+  "compat.mac.install": "Open the installer and drag Auto Apply into Applications.",
+  "compat.win.body": "The beta installer was tested on Windows. Windows may show a warning when you open it.",
+  "compat.evolution.body": "See what is new in the latest version before installing or updating."
+});
+
+Object.assign(translations["es"], {
+  "download.windows.warning": "Windows puede mostrar un aviso al abrir el instalador.",
+  "download.macos.warning": "Tu Mac puede mostrar un aviso al abrir el instalador.",
+  "download.instructions": "Descarga el instalador de tu sistema, abre la aplicación y activa la prueba al iniciarla.",
+  "compat.mac.body": "Disponible para Mac con macOS 13 o posterior. Tu Mac puede mostrar un aviso al abrir el instalador.",
+  "compat.mac.install": "Abre el instalador y arrastra Auto Apply a Aplicaciones.",
+  "compat.win.body": "El instalador beta se probó en Windows. Windows puede mostrar un aviso al abrirlo.",
+  "compat.evolution.body": "Consulta las novedades de la última versión antes de instalar o actualizar."
 });
