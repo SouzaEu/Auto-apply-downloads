@@ -11,7 +11,7 @@ const compatibility = readFileSync(new URL('../docs/compatibilidade.html', impor
 test('the original interactive scroll and accessible fallback remain wired', () => {
   assert.match(home, /src="vendor\/gsap\.min\.js"/);
   assert.match(home, /src="vendor\/ScrollTrigger\.min\.js"/);
-  assert.match(home, /src="app\.js\?v=200"/);
+  assert.match(home, /src="app\.js\?v=\d+"/);
   assert.equal([...home.matchAll(/data-project="[012]"/g)].length, 3);
   assert.match(home, /id="motion"/);
   assert.match(home, /id="scene-number"/);

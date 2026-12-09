@@ -1,5 +1,5 @@
 // Editorial copy is trusted HTML. Never interpolate visitor input into it.
-import { planCopy } from './plan-copy.js?v=222';
+import { planCopy } from './plan-copy.js?v=223';
 export const translations = {
   'pt-BR': {
     language: 'Idioma',
@@ -797,4 +797,45 @@ Object.assign(translations['es'], {
   "plan.label": "PLANES PREVISTOS",
   "plan.account": "Abrir área de la cuenta ↗",
   "download.help": "Ayuda de instalación ↗"
+});
+
+// The account portal owns availability and payment. Pass the selected plan to it.
+Object.assign(translations['pt-BR'], {
+  'nav.login': 'Entrar', 'footer.support': 'Suporte',
+  'plan.title': 'Planos do <em>Auto Apply.</em>',
+  'plan.intro': 'Compare o que vem em cada assinatura e escolha como quer pagar.',
+  'plan.label': 'Compare os planos',
+  'plan.subscribe30': 'Assinar mensal', 'plan.subscribe90': 'Assinar por 90 dias',
+  'plan.includedLabel': 'O que está incluído', 'plan.pulso.notIncluded': 'Pulso Beta não incluído',
+  'plan.how.tag': 'COMO ASSINAR',
+  'plan.how.one': 'Escolha seu plano e entre na sua conta.',
+  'plan.how.two': 'Confira o valor e conclua o pagamento no Mercado Pago. A confirmação libera o acesso na sua conta.',
+  'plan.faq3.q': 'Como faço para assinar?',
+  'plan.faq3.a': 'Escolha seu plano e entre na conta. Você verá o valor e a disponibilidade do pagamento antes de confirmar no Mercado Pago.',
+});
+Object.assign(translations.en, {
+  'nav.login': 'Sign in', 'footer.support': 'Support',
+  'plan.title': '<em>Auto Apply</em> plans.',
+  'plan.intro': 'Compare what each subscription includes and choose how to pay.',
+  'plan.label': 'Compare plans',
+  'plan.subscribe30': 'Subscribe monthly', 'plan.subscribe90': 'Subscribe for 90 days',
+  'plan.includedLabel': 'What’s included', 'plan.pulso.notIncluded': 'Pulso Beta not included',
+  'plan.how.tag': 'HOW TO SUBSCRIBE',
+  'plan.how.one': 'Choose your plan and sign in.',
+  'plan.how.two': 'Check the total and complete payment in Mercado Pago. Once confirmed, access is linked to your account.',
+  'plan.faq3.q': 'How do I subscribe?',
+  'plan.faq3.a': 'Choose your plan and sign in. You’ll see the price and payment availability before confirming in Mercado Pago.',
+});
+Object.assign(translations.es, {
+  'nav.login': 'Entrar', 'footer.support': 'Soporte',
+  'plan.title': 'Planes de <em>Auto Apply.</em>',
+  'plan.intro': 'Compara lo que incluye cada suscripción y elige cómo pagar.',
+  'plan.label': 'Compara los planes',
+  'plan.subscribe30': 'Suscribirme al mensual', 'plan.subscribe90': 'Suscribirme por 90 días',
+  'plan.includedLabel': 'Qué está incluido', 'plan.pulso.notIncluded': 'Pulso Beta no incluido',
+  'plan.how.tag': 'CÓMO SUSCRIBIRTE',
+  'plan.how.one': 'Elige tu plan e inicia sesión.',
+  'plan.how.two': 'Revisa el total y completa el pago en Mercado Pago. Al confirmarse, el acceso se activa en tu cuenta.',
+  'plan.faq3.q': '¿Cómo me suscribo?',
+  'plan.faq3.a': 'Elige tu plan e inicia sesión. Verás el precio y la disponibilidad del pago antes de confirmar en Mercado Pago.',
 });

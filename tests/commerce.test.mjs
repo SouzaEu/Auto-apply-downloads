@@ -19,7 +19,7 @@ test('the public offers are monthly and 90-day account subscriptions', () => {
   for (const value of ['30', '90', '__proto__', null]) assert.equal(selectPlan(value), 'monthly');
 });
 
-test('billing remains gated and points only to the canonical account portal', () => {
+test('the legacy static billing remains disabled and points only to the canonical account portal', () => {
   assert.equal(commercialConfig.salesEnabled, false);
   assert.equal(commercialConfig.accountPortal, portal);
   assert.deepEqual(accountOffer(commercialConfig), [offers.monthly, offers.quarterly_90]);
@@ -40,9 +40,16 @@ test('the plans page advertises both account subscriptions without legacy checko
   assert.match(plans, /id="plan-quarterly"[^>]*>Plano de 90 dias\./);
   assert.match(plans, /name="description" content="[^"]*R\$ 19,90[^"]*R\$ 34,90/);
   assert.match(plans, /property="og:description" content="[^"]*R\$ 19,90[^"]*R\$ 34,90/);
-  assert.doesNotMatch(plans, /R\$ 14,90|plano=30|plano=90|data-i18n="plan\.choose(?:30|90)"/);
+  assert.doesNotMatch(plans, /R\$ 14,90|data-i18n="plan\.choose(?:30|90)"/);
   assert.match(plans, /href="\.\/#download" data-i18n="plan\.cta"/);
-  assert.match(plans, /data-i18n="plan\.account"/);
+  assert.doesNotMatch(plans, /data-i18n="plan\.account"/);
+  for (const plan of [30, 90]) {
+    assert.ok(plans.includes(`href="${portal}?plano=${plan}" data-i18n="plan.subscribe${plan}"`));
+  }
+  for (const name of ['index.html', 'planos.html', 'compatibilidade.html', 'termos.html', 'privacidade.html']) {
+    const page = readFileSync(new URL(`../docs/${name}`, import.meta.url), 'utf8');
+    assert.ok(page.includes(`class="nav-login" href="${portal}"`), name);
+  }
 });
 
 test('legacy purchase URLs safely transition to the account portal', () => {
@@ -54,13 +61,19 @@ test('legacy purchase URLs safely transition to the account portal', () => {
   }
 });
 
-test('Pulso Beta is not advertised in the monthly plan or as a public download', () => {
+test('each plan lists its included features and only 90 days has Pulso Beta', () => {
   const plans = readFileSync(new URL('../docs/planos.html', import.meta.url), 'utf8');
   const [monthly, quarterly] = [...plans.matchAll(/<article class="offer-card[^"]*"[^>]*>[\s\S]*?<\/article>/g)].map(x => x[0]);
-  assert.doesNotMatch(monthly, /Pulso|plan\.pulso/);
+  assert.match(monthly, /Pulso Beta não incluído/);
+  for (const plan of [monthly, quarterly]) {
+    for (const feature of ['core','updates','device']) {
+      assert.ok(plan.includes(`data-i18n="plan.benefit.${feature}"`));
+    }
+  }
   assert.match(quarterly, /Pulso <span>Beta<\/span>/);
   assert.match(quarterly, /Exclusivo do plano de 90 dias/);
-  assert.doesNotMatch(quarterly, /href=|em breve/i);
+  assert.doesNotMatch(quarterly, /em breve/i);
+  assert.doesNotMatch(quarterly.match(/<li class="pulso-benefit">[\s\S]*?<\/li>/)[0], /href=/);
   for (const [lang, copy] of Object.entries(planCopy)) {
     assert.match(copy['plan.pulso.access'], /90/);
     assert.match(copy['plan.pulso.access'], /macOS.*Windows/);
