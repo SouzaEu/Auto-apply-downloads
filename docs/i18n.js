@@ -1,4 +1,4 @@
-import { translations } from './translations.js?v=223';
+import { translations } from './translations.js?v=224';
 
 export const languages = Object.keys(translations);
 let language = languages.includes(document.documentElement.lang)

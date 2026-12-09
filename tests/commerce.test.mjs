@@ -43,6 +43,7 @@ test('the plans page advertises both account subscriptions without legacy checko
   assert.doesNotMatch(plans, /R\$ 14,90|data-i18n="plan\.choose(?:30|90)"/);
   assert.match(plans, /href="\.\/#download" data-i18n="plan\.cta"/);
   assert.doesNotMatch(plans, /data-i18n="plan\.account"/);
+  assert.match(plans, /data-i18n="plan\.billing\.status">A cobrança ainda está em validação/);
   for (const plan of [30, 90]) {
     assert.ok(plans.includes(`href="${portal}?plano=${plan}" data-i18n="plan.subscribe${plan}"`));
   }
