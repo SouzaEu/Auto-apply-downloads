@@ -1,6 +1,6 @@
 # Auto Apply — site oficial
 
-[Página do produto](https://souzaeu.github.io/Auto-apply-downloads/) · [Compatibilidade](https://souzaeu.github.io/Auto-apply-downloads/compatibilidade.html) · [Planos](https://souzaeu.github.io/Auto-apply-downloads/planos.html) · [Versões e instaladores](https://github.com/SouzaEu/Auto-apply-downloads/releases)
+[Página do produto](https://souzaeu.github.io/Auto-apply-downloads/) · [Compatibilidade](https://souzaeu.github.io/Auto-apply-downloads/compatibilidade.html) · [Planos](https://souzaeu.github.io/Auto-apply-downloads/planos.html) · [Baixar](https://souzaeu.github.io/Auto-apply-downloads/#download)
 
 O site apresenta o motor de interpretação de formulários, uma demonstração editorial sem envio e a experiência de busca, preparação e acompanhamento. Os instaladores disponíveis são selecionados entre os lançamentos oficiais com checksum.
 
@@ -24,7 +24,7 @@ recuperação e reembolso podem ser explorados visualmente.
 A abertura depende de validação do produto, sandbox, licenças macOS/Windows,
 entrega e recuperação do código, suporte e documentação jurídica com dados
 reais do vendedor. Não basta alterar uma flag. O backend não foi implantado
-nesta alteração. Veja [escopo e validação](COMMERCIAL-INTEGRATION-2026-11-15.md).
+nesta alteração.
 
 
 A navegação completa começa em `comprar.html?plano=30`. `checkout.html` é uma
